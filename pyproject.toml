@@ -1,0 +1,46 @@
+[project]
+name = "indextts-onnx"
+version = "0.1.0"
+description = "IndexTTS2 voice cloning via ONNX Runtime — no PyTorch at inference time"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "vra" },
+]
+dependencies = [
+    "onnxruntime>=1.17",
+    "numpy>=1.24",
+    "librosa>=0.10",
+    "sentencepiece>=0.2",
+    "soundfile>=0.12",
+    "huggingface-hub>=0.20",
+]
+
+[project.optional-dependencies]
+export = [
+    "torch>=2.1",
+    "torchaudio>=2.1",
+    "transformers>=4.40",
+    "safetensors>=0.4",
+    "omegaconf>=2.3",
+    "onnx>=1.15",
+    "onnxruntime>=1.17",
+]
+
+[project.scripts]
+indextts-onnx = "indextts_onnx.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vra/indextts-onnx"
+Repository = "https://github.com/vra/indextts-onnx"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "faster-whisper>=1.2.1",
+    "huggingface-hub>=1.20.1",
+]

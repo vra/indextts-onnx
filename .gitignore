@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Models (downloaded from HuggingFace)
+models/
+models_*/
+
+# Test outputs and debug files
+*.wav
+*.npy
+!src/indextts_onnx/seamless_mel_filters.npy
+
+# Claude
+.claude/
